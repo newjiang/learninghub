@@ -1,0 +1,165 @@
+# =============================================================================
+# MkDocs 站点配置（Markdown + Jupyter Notebook）
+#
+# 主题文档：https://squidfunk.github.io/mkdocs-material/
+# 插件文档：https://github.com/danielfrg/mkdocs-jupyter
+#
+# 注意：文中 __XXX__ 是占位符，由 scripts/init-repo.sh 自动替换成你的真实信息。
+#       未替换前请勿部署，否则 canonical / OG 链接会指向占位地址。
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. 站点基础信息
+# -----------------------------------------------------------------------------
+site_name: learninghub                              # 站点标题（浏览器标签、导航栏）
+site_url: https://newjiang.github.io/learninghub/   # 部署后的真实地址，影响 canonical 与社交卡片
+site_description: 全栈开发学习笔记
+site_author: newjiang
+
+docs_dir: docs                 # 源文档目录
+site_dir: site                 # 构建产物目录（已加入 .gitignore）
+use_directory_urls: true       # true→干净 URL(/foo/)；设 false→生成 foo.html，便于本地双击打开
+
+
+# -----------------------------------------------------------------------------
+# 2. 主题（Material）
+# -----------------------------------------------------------------------------
+theme:
+  name: material
+  language: zh                 # 界面文案中文化
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  custom_dir: overrides        # 主题覆盖目录（放自定义模板/样式，可为空）
+
+  # --- 特性开关，按需增删 ---
+  features:
+    - navigation.tabs         # 顶部一级导航
+    - navigation.sections     # 侧栏按目录分组
+    - navigation.expand       # 侧栏默认展开
+    - navigation.top          # 回到顶部按钮
+    - navigation.path         # 面包屑路径
+    - navigation.indexes      # 目录的 index.md 作为该章节首页
+    - navigation.footer       # 底部上一页/下一页
+    - toc.follow              # 右侧目录跟随滚动高亮
+    - search.highlight        # 搜索结果关键词高亮
+    - search.suggest          # 搜索联想
+    - content.code.copy       # 代码块复制按钮
+    - content.code.annotate   # 代码行内标注（配合 (1)! 语法）
+    - content.tabs.link       # 内容选项卡状态跨页联动
+
+  # --- 明暗双配色，跟随系统偏好 ---
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+
+# -----------------------------------------------------------------------------
+# 3. Markdown 扩展
+#    superfences 里的 mermaid 自定义围栏让 ```mermaid 代码块渲染成图
+# -----------------------------------------------------------------------------
+markdown_extensions:
+  - admonition                 # 提示框：!!! note / warning / tip ...
+  - pymdownx.details           # 可折叠块：??? note "点击展开"
+  - pymdownx.superfences:      # 嵌套代码块 + Mermaid 图
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:        # 代码块高亮
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite      # 行内代码高亮：`code`{:python}
+  - pymdownx.snippets          # 从外部文件引入代码片段
+  - pymdownx.tabbed:           # 内容选项卡
+      alternate_style: true
+  - pymdownx.tasklist:         # 任务列表 - [ ] / - [x]
+      custom_checkbox: true
+  - tables                     # 表格
+  - toc:
+      permalink: true          # 标题悬停显示锚点链接
+  - attr_list                  # 给元素加属性
+  - md_in_html                 # 在 HTML 块内解析 Markdown
+
+
+# -----------------------------------------------------------------------------
+# 4. 插件
+#    重要：一旦手动声明 plugins，内置 search 必须写回来，否则搜索会静默失效。
+# -----------------------------------------------------------------------------
+plugins:
+  # --- 内置搜索：lang 里放 zh 才会用 jieba 做中文分词 ---
+  - search:
+      lang:
+        - zh
+        - en
+
+  # --- Jupyter Notebook 支持 ---
+  - mkdocs-jupyter:
+      # 是否在页面上提供 "下载 .ipynb / .py" 的源文件链接
+      include_source: true
+
+      # 构建时是否重新执行 notebook。
+      # ★ 强烈建议 false：设 true 会让每次构建都跑一遍所有 notebook，
+      #   慢、且任一 notebook 缺依赖/超时/报错都会让 CI 构建失败。
+      #   日常用已有输出即可；需要刷新时在本地 Jupyter 跑完再提交。
+      execute: false
+
+      # execute=true 时，单个 notebook 执行出错是否仍继续构建
+      allow_errors: false
+
+      # 忽略执行的文件/目录（execute=true 时才有意义，支持 glob）
+      # execute_ignore: "drafts/*.ipynb"
+
+      # 是否渲染 notebook 里已有的输出（图片、表格等）
+      include: ["*.ipynb"]
+
+      # 内核名。仅 execute=true 时用于选择执行内核
+      kernel_name: python3
+
+  # --- 社交卡片：分享链接时自动生成预览图 ---
+  #     用环境变量开关，避免 CI 里缺依赖导致构建失败（见 deploy.yml 的 MKDOCS_SOCIAL=false）
+  - social:
+      cards: !ENV [MKDOCS_SOCIAL, true]
+
+
+# -----------------------------------------------------------------------------
+# 5. 导航
+#    可整体删除让 MkDocs 按 docs/ 目录自动生侧栏；手写则可精确控制顺序与标题。
+#    .ipynb 和 .md 一样直接写进 nav 即可。
+# -----------------------------------------------------------------------------
+#nav:
+#  - 首页: index.md
+#  - 后端:
+#      - 概览: backend/index.md
+#      - Redis 持久化: backend/redis-persistence.md
+#  - 前端:
+#      - 概览: frontend/index.md
+#  - Notebook 实验:
+#      - 示例：数据分析: notebooks/demo.ipynb
+
+
+# -----------------------------------------------------------------------------
+# 6. 页脚 / 额外信息
+# -----------------------------------------------------------------------------
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/newjiang/learninghub
+  generator: false             # 隐藏页脚 "Made with Material for MkDocs" 署名
+
+# 关闭 Material 的 2027 EOL 提示横幅（不想看到可设 true；不影响功能）
+# extra:
+#   no_mkdocs_2_warning: true

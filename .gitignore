@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# MkDocs 构建产物
+site/
+
+# Jupyter 检查点
+.ipynb_checkpoints/
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 依赖锁定文件（如需锁定可取消注释提交）
+# requirements.lock

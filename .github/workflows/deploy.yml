@@ -1,0 +1,50 @@
+# =============================================================================
+# 部署工作流：push 到 main 自动构建并发布到 GitHub Pages
+#
+# 首次使用：
+#   1) GitHub 仓库 → Settings → Pages → Build and deployment → Source 选 "GitHub Actions"
+#   2) 确认仓库 Settings → Actions → General → Workflow permissions 允许读写
+#   3) push 后到 Actions 标签查看流水线
+# =============================================================================
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:            # 允许在网页手动触发
+
+permissions:
+  contents: write               # mkdocs gh-deploy 需要写 gh-pages 分支
+
+concurrency:
+  group: pages
+  cancel-in-progress: false     # 部署不互相打断，避免半截状态
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # 拉取完整历史，gh-deploy 需要
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip            # 缓存 pip 依赖，加速后续构建
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 严格构建校验
+        # --strict：把坏链接、缺标题等警告当作错误，提前拦截发布事故
+        # MKDOCS_SOCIAL=false：CI 里关掉社交卡片，避免缺字体/依赖导致构建失败
+        run: MKDOCS_SOCIAL=false mkdocs build --strict
+
+      - name: 配置 git 身份
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+
+      - name: 部署到 gh-pages 分支
+        run: mkdocs gh-deploy --force

@@ -1,0 +1,19 @@
+# =============================================================================
+# Python 依赖
+# 安装：pip install -r requirements.txt
+# 锁定：CI 与生产建议用 `pip freeze > requirements.lock` 固化版本，避免依赖升级破坏构建
+# =============================================================================
+
+# --- MkDocs 主题与核心 --------------------------------------------------------
+# mkdocs-material 会自动带入兼容版本的 mkdocs、Markdown、Pygments、pymdown-extensions，
+# 因此无需再单独声明这几个基础包。
+mkdocs-material>=9.5,<10
+
+# --- Jupyter Notebook 支持 ----------------------------------------------------
+# mkdocs-jupyter：把 .ipynb 渲染进站点（依赖 nbconvert / nbformat / jupyter-client）。
+# 这是 MkDocs 生态里最主流的 notebook 插件。
+mkdocs-jupyter>=0.24,<0.26
+
+# --- 中文搜索分词 -------------------------------------------------------------
+# Material 的 built-in search 插件做中文切词需要 jieba；不装则中文搜索效果很差。
+jieba>=0.42
