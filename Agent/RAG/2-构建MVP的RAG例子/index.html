@@ -3509,8 +3509,29 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1">1.环境介绍<a class="anchor-link" href="#1">¶</a></h2><p>该环境采用<a href="https://platform.deepseek.com/">DeepSeek</a>(LLM) + <a href="https://www.siliconflow.cn/">硅基流动</a>(RAG)来构建的，在使用之前，还请到两个平台进行注册并创建api key来进行学习。</p>
-<p>注册并创建完成API KEY后，在本地新增<code>.env</code>文件，添加下面两个内容：</p>
+<h2 id="1">1.环境介绍<a class="anchor-link" href="#1">¶</a></h2><p>环境说明：</p>
+<ul>
+<li><p>该环境采用<a href="https://platform.deepseek.com/">DeepSeek</a>(LLM) + <a href="https://www.siliconflow.cn/">硅基流动</a>(RAG)来构建</p>
+</li>
+<li><p>默认你具备python的基础知识</p>
+</li>
+</ul>
+<p>操作步骤：</p>
+<ol>
+<li><p>注册<a href="https://platform.deepseek.com/">DeepSeek</a>，<a href="https://www.siliconflow.cn/">硅基流动</a>，并创建API KEY，这里不展示了</p>
+</li>
+<li><p>本地新增<code>.env</code>文件添加相关配置</p>
+<pre><code class="language-dotenv">dotenv
+# DeepSeek的API KEY
+DEEPSEEK_API_KEY=sk-********
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+
+# 硅基流动的API KEY
+SILICONFLOW_API_KEY=pk-********
+SILICONFLOW_BASE_URL=https://api.siliconflow.cn/v1
+</code></pre>
+</li>
+<li><p>安装依赖，依赖都放在了<a href="./data/requirements-rag.txt">requirements-rag.txt</a>，具体如下：</p>
 <pre><code class="language-dotenv">dotenv
 # DeepSeek的API KEY
 DEEPSEEK_API_KEY=sk-********
@@ -3557,6 +3578,8 @@ Markdown==3.10.2
 python-dotenv==1.2.1
 jupyter
 </code></pre>
+</li>
+</ol>
 </div>
 </div>
 </div>
@@ -3566,7 +3589,7 @@ jupyter
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="zeroclipboard-container">
 <clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-1">
@@ -3701,6 +3724,8 @@ jupyter
             <span class="k">break</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">q</span><span class="p">:</span>
             <span class="k">continue</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"你："</span><span class="p">,</span><span class="n">q</span><span class="p">)</span>
 
         <span class="n">hits</span> <span class="o">=</span> <span class="n">retriever</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
         <span class="n">context</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">---</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">page_content</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">hits</span><span class="p">)</span>
@@ -3843,6 +3868,8 @@ def main():
         if not q:
             continue
 
+        print("你：",q)
+
         hits = retriever.invoke(q)
         context = "\n\n---\n\n".join(d.page_content for d in hits)
 
@@ -3875,59 +3902,16 @@ if __name__ == "__main__":
 
 === RAG 就绪，输入问题开始（q 退出）===
 
+你： 有没有deepseek依赖，版本是多少？
 
 [命中 3 条]
   1. requirements-rag.txt | # ========================================================= ...
   2. requirements-rag.txt | # ========================================================= ...
   3. requirements-rag.txt | # ========================================================= ...
 
-答：有。参考资料中列出了 `langchain-deepseek==1.0.1`，并说明 DeepSeek 负责生成。
+答：有，deepseek 依赖是 `langchain-deepseek==1.0.1`。
 
 </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">KeyboardInterrupt</span>                         Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[3]</span><span class="ansi-green-fg">, line 140</span>
-<span class="ansi-green-fg">    136</span>         print(<span class="ansi-yellow-fg">"\n"</span>)
-<span class="ansi-green-fg">    137</span> 
-<span class="ansi-green-fg">    138</span> 
-<span class="ansi-green-fg">    139</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> __name__ == <span class="ansi-yellow-fg">"__main__"</span>:
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">140</span>     main()
-
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[3]</span><span class="ansi-green-fg">, line 118</span>, in <span class="ansi-cyan-fg">main</span><span class="ansi-blue-fg">()</span>
-<span class="ansi-green-fg">    114</span>     chain = PROMPT | llm | StrOutputParser()
-<span class="ansi-green-fg">    115</span> 
-<span class="ansi-green-fg">    116</span>     print(<span class="ansi-yellow-fg">"\n=== RAG 就绪，输入问题开始（q 退出）===\n"</span>)
-<span class="ansi-green-fg">    117</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">while</span> <span class="ansi-bold" style="color: rgb(0,135,0)">True</span>:
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">118</span>         q = input(<span class="ansi-yellow-fg">"你："</span>).strip()
-<span class="ansi-green-fg">    119</span>         <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> q.lower() <span class="ansi-bold" style="color: rgb(0,135,0)">in</span> (<span class="ansi-yellow-fg">"q"</span>, <span class="ansi-yellow-fg">"quit"</span>, <span class="ansi-yellow-fg">"exit"</span>):
-<span class="ansi-green-fg">    120</span>             <span class="ansi-bold" style="color: rgb(0,135,0)">break</span>
-<span class="ansi-green-fg">    121</span>         <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> <span class="ansi-bold" style="color: rgb(0,135,0)">not</span> q:
-
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">D:\workspace\project\learninghub\.venv\Lib\site-packages\ipykernel\kernelbase.py:1275</span>, in <span class="ansi-cyan-fg">Kernel.raw_input</span><span class="ansi-blue-fg">(self, prompt)</span>
-<span class="ansi-green-fg">   1273</span>     msg = <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">raw_input was called, but this frontend does not support input requests.</span><span class="ansi-yellow-fg">"</span>
-<span class="ansi-green-fg">   1274</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">raise</span> StdinNotImplementedError(msg)
-<span class="ansi-green-fg">-&gt; </span><span class="ansi-green-fg">1275</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> <span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">_input_request</span><span class="ansi-black-fg ansi-yellow-bg">(</span>
-<span class="ansi-green-fg">   1276</span> <span class="ansi-black-fg ansi-yellow-bg">    </span><span class="ansi-black-fg ansi-yellow-bg">str</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">prompt</span><span class="ansi-black-fg ansi-yellow-bg">)</span><span class="ansi-black-fg ansi-yellow-bg">,</span>
-<span class="ansi-green-fg">   1277</span> <span class="ansi-black-fg ansi-yellow-bg">    </span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">_parent_ident</span><span class="ansi-black-fg ansi-yellow-bg">[</span><span class="ansi-black-fg ansi-yellow-bg">"</span><span class="ansi-black-fg ansi-yellow-bg">shell</span><span class="ansi-black-fg ansi-yellow-bg">"</span><span class="ansi-black-fg ansi-yellow-bg">]</span><span class="ansi-black-fg ansi-yellow-bg">,</span>
-<span class="ansi-green-fg">   1278</span> <span class="ansi-black-fg ansi-yellow-bg">    </span><span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">get_parent</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">"</span><span class="ansi-black-fg ansi-yellow-bg">shell</span><span class="ansi-black-fg ansi-yellow-bg">"</span><span class="ansi-black-fg ansi-yellow-bg">)</span><span class="ansi-black-fg ansi-yellow-bg">,</span>
-<span class="ansi-green-fg">   1279</span> <span class="ansi-black-fg ansi-yellow-bg">    </span><span class="ansi-black-fg ansi-yellow-bg">password</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-intense-fg ansi-yellow-bg ansi-bold">False</span><span class="ansi-black-fg ansi-yellow-bg">,</span>
-<span class="ansi-green-fg">   1280</span> <span class="ansi-black-fg ansi-yellow-bg">)</span>
-
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">D:\workspace\project\learninghub\.venv\Lib\site-packages\ipykernel\kernelbase.py:1320</span>, in <span class="ansi-cyan-fg">Kernel._input_request</span><span class="ansi-blue-fg">(self, prompt, ident, parent, password)</span>
-<span class="ansi-green-fg">   1317</span> <span class="ansi-bold" style="color: rgb(0,135,0)">except</span> <span class="ansi-bold" style="color: rgb(215,95,95)">KeyboardInterrupt</span>:
-<span class="ansi-green-fg">   1318</span>     <span style="color: rgb(95,135,135)"># re-raise KeyboardInterrupt, to truncate traceback</span>
-<span class="ansi-green-fg">   1319</span>     msg = <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">Interrupted by user</span><span class="ansi-yellow-fg">"</span>
-<span class="ansi-green-fg">-&gt; </span><span class="ansi-green-fg">1320</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">raise</span> <span class="ansi-bold" style="color: rgb(215,95,95)">KeyboardInterrupt</span>(msg) <span class="ansi-bold" style="color: rgb(0,135,0)">from</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-bold" style="color: rgb(0,135,0)">None</span>
-<span class="ansi-green-fg">   1321</span> <span class="ansi-bold" style="color: rgb(0,135,0)">except</span> <span class="ansi-bold" style="color: rgb(215,95,95)">Exception</span>:
-<span class="ansi-green-fg">   1322</span>     <span style="color: rgb(0,135,0)">self</span>.log.warning(<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">Invalid Message:</span><span class="ansi-yellow-fg">"</span>, exc_info=<span class="ansi-bold" style="color: rgb(0,135,0)">True</span>)
-
-<span class="ansi-red-fg">KeyboardInterrupt</span>: Interrupted by user</pre>
 </div>
 </div>
 </div>
