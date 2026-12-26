@@ -1,0 +1,59 @@
+{
+  "BigId": 12345678912345678,
+  "id2": 54321,
+  "username": "BeJson",
+  "email": "developer@bejson.com",
+  "isActive": true,
+  "isVerified": false,
+  "profile": {
+    "firstName": "小明",
+    "lastName": "李",
+    "fullName": "李小明",
+    "englishName": "Alex Li",
+    "age": 28,
+    "height": 175.5,
+    "weight": null,
+    "avatar": "https://example.com/avatars/user.jpg",
+    "bio": "我是一名热爱技术的全栈开发工程师，专注于前端和后端开发。拥有5年的开发经验，熟练掌握多种编程语言和框架。喜欢探索新技术，关注人工智能发展。业余时间喜欢阅读、写博客分享经验，也热爱摄影和旅行。",
+    "longDescription": "作为一名资深软件开发工程师，我在过去的几年中积累了丰富的项目经验。我的技术栈涵盖了现代Web开发的各个方面：前端方面精通主流框架，对现代构建工具有深入理解；后端方面熟练使用多种语言，对系统架构和性能优化有丰富实践经验。\n\n在工作中，我参与了多个大型项目的开发，负责核心功能的设计和实现。我注重代码质量和团队协作，善于解决复杂的技术问题。同时，我也是开源社区的积极参与者，维护着几个开源项目。\n\n除了技术工作，我还热衷于知识分享。我经常在技术博客上发表文章，分享开发经验和技术见解。我相信技术的力量能够改变世界，也相信持续学习是保持竞争力的关键。\n\n在个人生活方面，我喜欢平衡工作和生活。摄影让我学会观察美好，旅行让我开阔视野，阅读让我保持思考。我认为多元化的兴趣爱好能够为技术工作带来更多灵感。",
+    "location": {
+      "country": "中国",
+      "countryCode": "CN",
+      "province": "广东省",
+      "city": "深圳",
+      "district": "南山区",
+      "street": "科技园南区",
+      "postalCode": "518057",
+      "coordinates": {
+        "latitude": 22.5431,
+        "longitude": 113.9344
+      },
+      "timezone": "Asia/Shanghai",
+      "description": "位于深圳科技园区，周边有众多科技公司和创新企业"
+    }
+  },
+  "preferences": {
+    "theme": "dark",
+    "language": "zh-CN",
+    "secondaryLanguage": "en-US",
+    "notifications": {
+      "email": true,
+      "push": false,
+      "sms": true,
+      "wechat": true
+    },
+    "privacy": {
+      "profileVisible": true,
+      "showEmail": false,
+      "allowMessages": true,
+      "showPhoneNumber": false
+    }
+  },
+  "tags": [
+    "全栈开发",
+    "前端专家",
+    "技术分享",
+    "开源贡献者",
+    "摄影爱好者"
+  ]
+}
