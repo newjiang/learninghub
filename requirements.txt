@@ -12,7 +12,7 @@ mkdocs-material>=9.5,<10
 # --- Jupyter Notebook 支持 ----------------------------------------------------
 # mkdocs-jupyter：把 .ipynb 渲染进站点（依赖 nbconvert / nbformat / jupyter-client）。
 # 这是 MkDocs 生态里最主流的 notebook 插件。
-mkdocs-jupyter>=0.24,<0.26
+mkdocs-jupyter>=0.27,<0.28
 
 # --- 中文搜索分词 -------------------------------------------------------------
 # Material 的 built-in search 插件做中文切词需要 jieba；不装则中文搜索效果很差。
