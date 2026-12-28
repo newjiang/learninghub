@@ -2,6 +2,8 @@
 
 > 基于 *MkDocs* + *Material* 的笔记站，支持 *Markdown* 与 *Jupyter Notebook,* 自动构建并部署到 GitHub Pages
 
+GitHub Pages: https://newjiang.github.io/learninghub/
+
 ## 1.本地写作
 
 ```bash
