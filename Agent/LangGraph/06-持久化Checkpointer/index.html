@@ -18,7 +18,7 @@
         <link rel="prev" href="../05-Reducer%E4%B8%8E%E7%8A%B6%E6%80%81%E5%90%88%E5%B9%B6/">
       
       
-        <link rel="next" href="../../RAG/01-RAG%E7%AE%80%E4%BB%8B/">
+        <link rel="next" href="../07-Memory-Store/">
       
       
         
@@ -730,6 +730,8 @@
       
         
       
+        
+      
     
     
     
@@ -1085,6 +1087,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-Memory-Store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 Memory Store
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3687,7 +3717,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dotenv</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dotenv</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">langchain.chat_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_chat_model</span>
 
 <span class="n">load_dotenv</span><span class="p">()</span>
@@ -3703,7 +3734,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="n">llm</span> <span class="o">=</span> <span class="n">get_llm</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"llm ready -&gt;"</span><span class="p">,</span> <span class="n">llm</span><span class="o">.</span><span class="n">model_name</span><span class="p">,</span> <span class="n">llm</span><span class="o">.</span><span class="n">openai_api_base</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-1">from dotenv import load_dotenv
+<div class="clipboard-copy-txt" id="cell-1">import os
+from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 
 load_dotenv()
@@ -3955,6 +3987,7 @@ B 线程: 我不知道你的名字——你还没有告诉我。你可以告诉�
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">langgraph.checkpoint.postgres</span><span class="w"> </span><span class="kn">import</span> <span class="n">PostgresSaver</span>
 <span class="k">try</span><span class="p">:</span>
+    <span class="c1"># 本地WSL的postgresql数据库</span>
     <span class="n">DB_URL</span> <span class="o">=</span><span class="s2">"postgresql://langgraph:123456@172.24.234.59:5432/langgraph?sslmode=disable"</span>
     <span class="k">with</span> <span class="n">PostgresSaver</span><span class="o">.</span><span class="n">from_conn_string</span><span class="p">(</span><span class="n">DB_URL</span><span class="p">)</span> <span class="k">as</span> <span class="n">checkpointer</span><span class="p">:</span>
         <span class="c1"># 初始化PostgreSQL数据库</span>
@@ -3971,6 +4004,7 @@ B 线程: 我不知道你的名字——你还没有告诉我。你可以告诉�
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-4">from langgraph.checkpoint.postgres import PostgresSaver
 try:
+    # 本地WSL的postgresql数据库
     DB_URL ="postgresql://langgraph:123456@172.24.234.59:5432/langgraph?sslmode=disable"
     with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
         # 初始化PostgreSQL数据库
@@ -4411,13 +4445,13 @@ print("改后:", app2.get_state(cfg3).values)</div>
         
         
           
-          <a href="../../RAG/01-RAG%E7%AE%80%E4%BB%8B/" class="md-footer__link md-footer__link--next" aria-label="下一页: 01 RAG简介">
+          <a href="../07-Memory-Store/" class="md-footer__link md-footer__link--next" aria-label="下一页: 07 Memory Store">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                01 RAG简介
+                07 Memory Store
               </div>
             </div>
             <div class="md-footer__button md-icon">
